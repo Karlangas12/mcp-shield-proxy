@@ -1,0 +1,46 @@
+name: Feature request
+description: Propose a new rule, detector, or transport.
+title: "[feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The most valuable proposals come with a concrete attack or leak the
+        feature would catch. A test case for a **real** technique is gold.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: What can't you do today, or what slips through?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - New secret detector
+        - New prompt-injection pattern
+        - New transport support
+        - Tool policy / rules engine
+        - Audit log
+        - CLI / config ergonomics
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: How should it work? A config sketch or example helps.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Concrete example or attack it would catch
+      description: The real string, payload, or scenario this addresses.
+      render: text
+    validations:
+      required: false

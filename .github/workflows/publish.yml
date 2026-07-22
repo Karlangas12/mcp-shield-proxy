@@ -1,0 +1,41 @@
+# Publicación en npm con procedencia (provenance).
+#
+# Se dispara al empujar una etiqueta `vX.Y.Z`. Publica desde CI usando OIDC, de
+# modo que npm sella el origen del paquete de forma verificable. El secreto
+# NPM_TOKEN debe existir en Settings → Secrets → Actions del repositorio.
+#
+# `permissions.id-token: write` es imprescindible: sin él, --provenance falla.
+name: Publish
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    name: publish to npm
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: 'https://registry.npmjs.org'
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      # `prepublishOnly` vuelve a pasar typecheck + tests + build antes de
+      # publicar: nada sale a npm sin haber pasado la puerta de calidad.
+      - name: Publicar con procedencia
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

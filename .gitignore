@@ -1,0 +1,21 @@
+# Dependencias
+node_modules/
+
+# Compilado
+dist/
+*.tsbuildinfo
+
+# Cobertura de tests
+coverage/
+html/
+
+# Registros y datos locales del proxy
+.mcp-shield/
+*.log
+
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

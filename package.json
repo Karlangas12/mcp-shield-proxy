@@ -1,0 +1,75 @@
+{
+  "name": "mcp-shield-proxy",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A local firewall for MCP servers: inspects tool calls, masks credentials, flags prompt injection, and keeps a verifiable audit log.",
+  "license": "MIT",
+  "author": "Karlangas12",
+  "homepage": "https://github.com/Karlangas12/mcp-shield-proxy#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Karlangas12/mcp-shield-proxy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Karlangas12/mcp-shield-proxy/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "security",
+    "firewall",
+    "proxy",
+    "prompt-injection",
+    "ai-security",
+    "agent-security",
+    "secret-scanning",
+    "audit-log",
+    "claude",
+    "claude-code",
+    "cursor",
+    "llm",
+    "guardrails"
+  ],
+  "bin": {
+    "mcp-shield-proxy": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.es.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "yaml": "^2.6.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

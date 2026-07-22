@@ -1,0 +1,83 @@
+name: Bug report
+description: Report a bug or a false positive in a detector.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a report. **If this is a security vulnerability, do
+        NOT use this form** — see [SECURITY.md](../blob/main/.github/SECURITY.md)
+        for private disclosure.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+      placeholder: A tool call I expected to be blocked went through…
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The smaller the reproduction, the faster the fix.
+      placeholder: |
+        1. Config used (redact any secrets)…
+        2. Command run…
+        3. Observed output…
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Tool policy (allow / ask / block)
+        - Secret masking (missed or false positive)
+        - Prompt-injection scoring (missed or false positive)
+        - Audit log / verify
+        - Rate limit / budget
+        - Transport (stdio / HTTP)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: mcp-shield-proxy version
+      placeholder: "0.1.0 (run: npx mcp-shield-proxy --version)"
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node.js version
+      placeholder: "v22.x (run: node --version)"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS
+        - Linux
+        - Windows
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: MCP client
+      placeholder: "Claude Desktop / Cursor / Claude Code / other"
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Paste error output. **Redact any real credentials first.**
+      render: shell
+    validations:
+      required: false
