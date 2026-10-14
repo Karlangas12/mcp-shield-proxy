@@ -7,7 +7,7 @@ Inspects tool calls before they run, masks credentials in both directions,
 flags prompt injection in tool output, and logs everything to a tamper-evident
 audit trail.
 
-[![CI](https://github.com/Karlangas12/mcp-shield-proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/Karlangas12/mcp-shield-proxy/actions/workflows/ci.yml)
+[![CI](https://github.com/carlosfuentesdev/mcp-shield-proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/carlosfuentesdev/mcp-shield-proxy/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/mcp-shield-proxy?color=cb3837&logo=npm)](https://www.npmjs.com/package/mcp-shield-proxy)
 [![tests](https://img.shields.io/badge/tests-149%20passing-brightgreen)](#testing)
 [![latency](https://img.shields.io/badge/p99%20latency-%3C0.25ms-blue)](#performance)

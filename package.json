@@ -4,14 +4,14 @@
   "type": "module",
   "description": "A local firewall for MCP servers: inspects tool calls, masks credentials, flags prompt injection, and keeps a verifiable audit log.",
   "license": "MIT",
-  "author": "Karlangas12",
-  "homepage": "https://github.com/Karlangas12/mcp-shield-proxy#readme",
+  "author": "Carlos Fuentes Navarro",
+  "homepage": "https://github.com/carlosfuentesdev/mcp-shield-proxy#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Karlangas12/mcp-shield-proxy.git"
+    "url": "git+https://github.com/carlosfuentesdev/mcp-shield-proxy.git"
   },
   "bugs": {
-    "url": "https://github.com/Karlangas12/mcp-shield-proxy/issues"
+    "url": "https://github.com/carlosfuentesdev/mcp-shield-proxy/issues"
   },
   "keywords": [
     "mcp",

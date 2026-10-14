@@ -14,7 +14,7 @@ it, which is worse than not having it.
 ## Getting started
 
 ```bash
-git clone https://github.com/Karlangas12/mcp-shield-proxy.git
+git clone https://github.com/carlosfuentesdev/mcp-shield-proxy.git
 cd mcp-shield-proxy
 npm ci
 npm test
